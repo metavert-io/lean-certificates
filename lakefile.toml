@@ -1,0 +1,38 @@
+# Lean certificate libraries: solver certificates turned into Lean theorems, checked by the kernel.
+#
+# Toolchain and Mathlib: Lean v4.33.1 and Mathlib v4.33.1 (commit 0df444a360eaa60ab8c11dca51a86af692955474).
+# lake-manifest.json locks every dependency.
+
+name = "lean_certificates"
+keywords = ["math", "lean4", "mathlib", "SAT", "LRAT", "certificates", "graph theory", "sum of squares"]
+defaultTargets = ["SatCert", "CertCheck", "GraphCert", "CspPoly", "PSDCert"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+# SAT certificates as Lean theorems: a kernel LRAT checker, verified CNF encodings, and the glue between them.
+[[lean_lib]]
+name = "SatCert"
+globs = ["SatCert", "SatCert.+"]
+
+# Large finite computations checked by the kernel: bounded loops, witness tables, symmetry reduction.
+[[lean_lib]]
+name = "CertCheck"
+globs = ["CertCheck", "CertCheck.+"]
+
+# Graph invariants of explicit graphs: chromatic, clique and independence numbers, homomorphisms, matchings.
+[[lean_lib]]
+name = "GraphCert"
+globs = ["GraphCert", "GraphCert.+"]
+
+# Polymorphisms of (promise) CSP templates: minor conditions, certified non-existence and existence.
+[[lean_lib]]
+name = "CspPoly"
+globs = ["CspPoly", "CspPoly.+"]
+
+# Exact PSD, sum-of-squares and Positivstellensatz certificates.
+[[lean_lib]]
+name = "PSDCert"
+globs = ["PSDCert", "PSDCert.+"]

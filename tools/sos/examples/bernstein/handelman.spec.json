@@ -1,0 +1,2 @@
+{"comment": "Same polynomial as elevation.spec.json, Bernstein capped at its native degree (fails), then a Handelman LP of total degree 6 in x, 1-x, y, 1-y (exact vertex recovery): 23 terms instead of 36.",
+ "mode": "bernstein", "vars": ["x","y"], "p": "x^2 - x*y + y^2 - x/2 + 1/5", "max_degree": 2, "handelman": true, "handelman_degree": 6}

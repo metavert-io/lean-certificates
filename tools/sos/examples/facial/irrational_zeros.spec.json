@@ -1,0 +1,4 @@
+{"comment": "p = (x^2-2)^2 + (x*y-1)^2: real zeros only at +-(sqrt2, 1/sqrt2), irrational and off the integer grid, so every Gram matrix is singular and the auto zero search finds nothing. Needs numerical facial reduction (kernel span{(1,0,2,1),(0,1,0,0)} in basis 1,x,x^2,xy is rational).",
+ "vars": ["x","y"],
+ "p": "(x^2-2)^2 + (x*y-1)^2",
+ "degree": 4}

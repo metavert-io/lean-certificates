@@ -1,0 +1,268 @@
+{
+ "vars": [
+  "x",
+  "y"
+ ],
+ "p": [
+  [
+   "5",
+   [
+    0,
+    0
+   ]
+  ],
+  [
+   "-4",
+   [
+    2,
+    0
+   ]
+  ],
+  [
+   "-2",
+   [
+    1,
+    1
+   ]
+  ],
+  [
+   "1",
+   [
+    4,
+    0
+   ]
+  ],
+  [
+   "1",
+   [
+    2,
+    2
+   ]
+  ]
+ ],
+ "blocks": [
+  {
+   "g": [
+    [
+     "1",
+     [
+      0,
+      0
+     ]
+    ]
+   ],
+   "z": [
+    [
+     0,
+     0
+    ],
+    [
+     2,
+     0
+    ],
+    [
+     1,
+     1
+    ]
+   ],
+   "Q": [
+    [
+     "5",
+     "-2",
+     "-1"
+    ],
+    [
+     "-2",
+     "1",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "1"
+    ]
+   ],
+   "L": [
+    [
+     "1",
+     "0",
+     "0"
+    ],
+    [
+     "-2/5",
+     "1",
+     "0"
+    ],
+    [
+     "-1/5",
+     "-2",
+     "1"
+    ]
+   ],
+   "d": [
+    "5",
+    "1/5",
+    "0"
+   ]
+  }
+ ],
+ "eqs": [],
+ "support": [
+  [
+   0,
+   0
+  ],
+  [
+   2,
+   0
+  ],
+  [
+   1,
+   1
+  ],
+  [
+   4,
+   0
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   2,
+   2
+  ]
+ ],
+ "meta": {
+  "tool": "sos.py",
+  "solver": "CLARABEL",
+  "solver_status": "optimal",
+  "solve_time_s": 0.0032,
+  "total_time_s": 0.5692,
+  "margin_t": 0.9999999978280051,
+  "rounding": "pow2(4)",
+  "rounding_attempts_failed": 0,
+  "blocks": [
+   {
+    "g": "1",
+    "N": 3,
+    "N_before_pruning": 4,
+    "face_dim": 2,
+    "nonzeros": 7,
+    "rank": 2
+   }
+  ],
+  "skipped_multipliers": [],
+  "support_size": 6,
+  "max_num_bits": 3,
+  "max_den_bits": 3,
+  "max_bits_Q_only": 3,
+  "min_pivot": "1/5",
+  "min_pivot_float": 0.2,
+  "degree": 4,
+  "homogeneous": false,
+  "zeros_used": [],
+  "spec": {
+   "comment": "p = (x^2-2)^2 + (x*y-1)^2: real zeros only at +-(sqrt2, 1/sqrt2), irrational and off the integer grid, so every Gram matrix is singular and the auto zero search finds nothing. Needs numerical facial reduction (kernel span{(1,0,2,1),(0,1,0,0)} in basis 1,x,x^2,xy is rational).",
+   "vars": [
+    "x",
+    "y"
+   ],
+   "p": "(x^2-2)^2 + (x*y-1)^2",
+   "degree": 4
+  },
+  "independent_check": {
+   "ok": true,
+   "blocks": [
+    3
+   ],
+   "support": 6,
+   "max_bits_Q_L": 3
+  },
+  "status": "ok",
+  "diagnostics": {
+   "degree": 4,
+   "homogeneous": false,
+   "blocks": [
+    {
+     "g": "1",
+     "N": 4,
+     "face_dim": 4
+    }
+   ],
+   "solves": [
+    {
+     "stage": "initial",
+     "solver": "CLARABEL",
+     "status": "optimal",
+     "time_s": 0.0054,
+     "margin": 3.695118250192271e-10,
+     "blocks_face_dim": [
+      4
+     ]
+    },
+    {
+     "stage": "facial reduction 1",
+     "solver": "CLARABEL",
+     "status": "optimal",
+     "time_s": 0.0032,
+     "margin": 0.9999999978280051,
+     "blocks_face_dim": [
+      2
+     ]
+    }
+   ],
+   "tol": 4.9999999999999996e-06,
+   "auto_zeros": [],
+   "facial_reduction": [
+    [
+     {
+      "g": "1",
+      "face_dim": 4,
+      "smallest_eigs": [
+       -2.265e-09,
+       6.802e-09,
+       1.0,
+       6.0
+      ],
+      "kernel_dim": 2,
+      "result": "reduced 4 -> 2: kernel recovered exactly (denominators <= 2, fit error 8.7e-10)",
+      "face_basis": [
+       [
+        "2",
+        "0",
+        "-1",
+        "0"
+       ],
+       [
+        "1",
+        "0",
+        "0",
+        "-1"
+       ]
+      ]
+     }
+    ]
+   ],
+   "eigen": [
+    {
+     "g": "1",
+     "N": 4,
+     "face_dim": 2,
+     "numerical_rank": 2,
+     "smallest_eigs": [
+      1.0,
+      1.0
+     ]
+    }
+   ],
+   "blocks_final": [
+    {
+     "g": "1",
+     "N": 4,
+     "face_dim": 2
+    }
+   ]
+  }
+ }
+}

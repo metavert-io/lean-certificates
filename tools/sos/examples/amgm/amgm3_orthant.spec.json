@@ -1,0 +1,6 @@
+{"comment": "AM-GM in 3 variables on the orthant: a^3+b^3+c^3-3abc >= 0 for a,b,c >= 0; zero at a=b=c",
+ "vars": ["a","b","c"],
+ "p": "a^3 + b^3 + c^3 - 3*a*b*c",
+ "ineqs": ["a","b","c"],
+ "degree": 3, "homogeneous": true,
+ "zeros": [[1,1,1]]}

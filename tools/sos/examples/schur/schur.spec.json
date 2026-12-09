@@ -1,0 +1,7 @@
+{"comment": "Schur t=1: (a+b+c)*S(a,b,c) = sigma_0 + ab*sigma_ab + bc*sigma_bc + ca*sigma_ca (preordering of a,b,c >= 0; odd-degree products are skipped by homogeneity). Equivalent to (x^2+y^2+z^2)*Robinson(x,y,z) being SOS.",
+ "vars": ["a","b","c"],
+ "p": "a*(a-b)*(a-c) + b*(b-a)*(b-c) + c*(c-a)*(c-b)",
+ "lhs_multiplier": "a+b+c",
+ "ineqs": ["a","b","c"], "products": true,
+ "degree": 4, "homogeneous": true,
+ "zeros": [[1,1,1],[1,1,0],[1,0,1],[0,1,1]]}

@@ -1,0 +1,5 @@
+{"comment": "Schur t=1, direct degree-3 attempt with multipliers a,b,c and their products. Expected to FAIL: at (1,1,1),(1,1,0),(1,0,1),(0,1,1) every term must vanish, which forces sigma_a = sigma_b = sigma_c = 0.",
+ "vars": ["a","b","c"],
+ "p": "a*(a-b)*(a-c) + b*(b-a)*(b-c) + c*(c-a)*(c-b)",
+ "ineqs": ["a","b","c"], "products": true,
+ "degree": 3, "homogeneous": true}

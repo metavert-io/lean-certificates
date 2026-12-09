@@ -1,0 +1,5 @@
+{"comment": "AM-GM in 4 variables: x^4+y^4+z^4+w^4-4xyzw >= 0 on R^4 (SOS); zeros |x|=|y|=|z|=|w|, xy=zw",
+ "vars": ["x","y","z","w"],
+ "p": "x^4 + y^4 + z^4 + w^4 - 4*x*y*z*w",
+ "degree": 4, "homogeneous": true,
+ "zeros": [[1,1,1,1],[1,1,-1,-1],[1,-1,1,-1],[1,-1,-1,1]]}

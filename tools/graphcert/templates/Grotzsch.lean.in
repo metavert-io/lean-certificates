@@ -1,0 +1,61 @@
+import GraphCert.ColorCnf
+import GraphCert.IndepCnf
+
+/-!
+# Example: the Grötzsch graph is triangle-free with chromatic number 4
+
+`grotzsch = ofEdges 11 E` is the Mycielskian of the 5-cycle: the cycle `0 … 4`, a copy `5 + i` of each cycle
+vertex joined to the two cycle neighbours of `i`, and a hub `10` joined to every copy. Proved here:
+
+* `chromaticNumber_eq`: χ = 4. A 4-colouring table, and an LRAT refutation of `colorCNF 11 3 E [0, 1]`
+  (3-colourings with the edge `0 — 1` precoloured; the symmetry breaking is proved in `exists_coloring_pre`);
+* `cliqueNum_eq`, `cliqueFree_three`: no triangle (an LRAT refutation of "3 pairwise adjacent vertices").
+
+So the Grötzsch graph is a triangle-free graph that needs 4 colours.
+-/
+
+namespace GraphCert.Examples.Grotzsch
+
+open GraphCert SatEncodings
+
+@E@
+
+/-- The Grötzsch graph. -/
+abbrev grotzsch : SimpleGraph (Fin 11) := ofEdges 11 E
+
+/-! ## Chromatic number 4 -/
+
+@COL@
+
+@CHI@
+
+theorem col4_ok : colOK 11 4 E col4 = true := by decide +kernel
+
+theorem edge01_ok : cliqueOK 11 E [0, 1] = true := by decide +kernel
+
+set_option maxHeartbeats 0 in
+theorem chi_cert : SatGlue.checkL (colorCNF 11 3 E [0, 1]) chiSteps = true := by decide +kernel
+
+/-- No proper 3-colouring. -/
+theorem not_colorable_three : ¬ grotzsch.Colorable 3 :=
+  not_colorable_of_unsat (SatGlue.checkL_sound _ _ chi_cert) edge01_ok (by decide)
+
+/-- The Grötzsch graph has chromatic number 4. -/
+theorem chromaticNumber_eq : grotzsch.chromaticNumber = 4 :=
+  chromaticNumber_eq_of_checkL col4_ok chi_cert edge01_ok (by decide)
+
+/-! ## Triangle-free -/
+
+@OMEGA@
+
+set_option maxHeartbeats 0 in
+theorem omega_cert : SatGlue.checkL (familyCNF 11 3 (adjB E) []) omegaSteps = true := by decide +kernel
+
+/-- The Grötzsch graph has clique number 2. -/
+theorem cliqueNum_eq : grotzsch.cliqueNum = 2 := cliqueNum_eq_of_checkL edge01_ok omega_cert
+
+/-- The Grötzsch graph is triangle-free. -/
+theorem cliqueFree_three : grotzsch.CliqueFree 3 :=
+  cliqueFree_of_unsat (SatGlue.checkL_sound _ _ omega_cert)
+
+end GraphCert.Examples.Grotzsch

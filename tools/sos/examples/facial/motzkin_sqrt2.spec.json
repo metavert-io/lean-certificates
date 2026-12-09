@@ -1,0 +1,5 @@
+{"comment": "Motzkin form M(x,y,z) at z = sqrt2: M = x^4y^2 + x^2y^4 + 8 - 6x^2y^2 (PSD, not SOS), zeros at (+-sqrt2, +-sqrt2) (irrational). Certify (x^2+y^2+2)*M as SOS; needs numerical facial reduction.",
+ "vars": ["x","y"],
+ "p": "x^4*y^2 + x^2*y^4 + 8 - 6*x^2*y^2",
+ "lhs_multiplier": "x^2 + y^2 + 2",
+ "degree": 8}

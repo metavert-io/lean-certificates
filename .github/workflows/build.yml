@@ -1,0 +1,74 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lean:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch the Mathlib build cache
+        run: |
+          set -euo pipefail
+          # Downloads from GitHub and Azure fail now and then: retry before giving up.
+          for i in 1 2 3; do lake exe cache get && exit 0; echo "attempt $i failed"; sleep $((i * 30)); done
+          exit 1
+
+      - name: Build every library and example
+        run: |
+          set -euo pipefail
+          lake build 2>&1 | tee build.log
+
+      - name: No sorry
+        run: |
+          set -euo pipefail
+          if grep -E "declaration uses .sorry." build.log; then echo "a declaration uses sorry"; exit 1; fi
+          echo "ok: no sorry"
+
+      - name: Print and check axioms
+        run: python3 scripts/check_axioms.py
+
+      - name: Check the standalone certificate files in data/graphcert
+        run: |
+          set -euo pipefail
+          for f in data/graphcert/*.lean; do echo "== $f"; lake env lean "$f"; done
+
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install the Python dependencies of the tests
+        run: python3 -m pip install python-sat
+
+      - name: Data agree with the Lean files
+        run: python3 scripts/check_data.py
+
+      - name: Strict DIMACS reader
+        run: python3 tools/sat/test/test_dimacs_strict.py
+
+      - name: Mirrors of the counter encodings
+        run: python3 tools/sat/satenc.py --selftest

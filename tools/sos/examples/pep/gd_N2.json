@@ -1,0 +1,181 @@
+{
+ "problem": "gradient descent, step 1/L, f convex L-smooth; f(x_N) - f* <= L ||x0 - x*||^2 / (4N+2)",
+ "N": 2,
+ "L": "1",
+ "scaling": "general L: same lambda, tau_L = L*tau; S_L = L*S in basis (x0 - x*, g0/L, ..., gN/L)",
+ "identity": "tau*||x0-x*||^2 - (f_N - f_*) - sum lambda_ij*Q_ij = u^T S u, Q_ij = f_i - f_j - <g_j, x_i - x_j> - ||g_i - g_j||^2/(2L), g_* = 0",
+ "basis_u": [
+  "x0 - x*",
+  "g0",
+  "g1",
+  "g2"
+ ],
+ "tau": "1/10",
+ "lambda": [
+  {
+   "i": "*",
+   "j": "0",
+   "value": "1/4"
+  },
+  {
+   "i": "*",
+   "j": "1",
+   "value": "5/12"
+  },
+  {
+   "i": "*",
+   "j": "2",
+   "value": "1/3"
+  },
+  {
+   "i": "0",
+   "j": "1",
+   "value": "1/4"
+  },
+  {
+   "i": "1",
+   "j": "2",
+   "value": "2/3"
+  }
+ ],
+ "lambda_formula": "pair (k-1,k): k/(2N+1-k); pair (*,k): t_0 = lam_(0,1), t_k = lam_(k,k+1) - lam_(k-1,k), t_N = 1 - lam_(N-1,N); others 0",
+ "S": [
+  [
+   "1/10",
+   "-1/8",
+   "-5/24",
+   "-1/6"
+  ],
+  [
+   "-1/8",
+   "1/4",
+   "5/24",
+   "1/6"
+  ],
+  [
+   "-5/24",
+   "5/24",
+   "2/3",
+   "1/6"
+  ],
+  [
+   "-1/6",
+   "1/6",
+   "1/6",
+   "1/2"
+  ]
+ ],
+ "ldlt": {
+  "order": [
+   "x0 - x*",
+   "g0",
+   "g1",
+   "g2"
+  ],
+  "Lf": [
+   [
+    "1",
+    "0",
+    "0",
+    "0"
+   ],
+   [
+    "-5/4",
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "-25/12",
+    "-5/9",
+    "1",
+    "0"
+   ],
+   [
+    "-5/3",
+    "-4/9",
+    "-1",
+    "1"
+   ]
+  ],
+  "d": [
+   "1/10",
+   "3/32",
+   "11/54",
+   "0"
+  ]
+ },
+ "sos": [
+  {
+   "d": "1/10",
+   "w": {
+    "x0 - x*": "1",
+    "g0": "-5/4",
+    "g1": "-25/12",
+    "g2": "-5/3"
+   }
+  },
+  {
+   "d": "3/32",
+   "w": {
+    "g0": "1",
+    "g1": "-5/9",
+    "g2": "-4/9"
+   }
+  },
+  {
+   "d": "11/54",
+   "w": {
+    "g1": "1",
+    "g2": "-1"
+   }
+  },
+  {
+   "d": "0",
+   "w": {
+    "g2": "1"
+   }
+  }
+ ],
+ "rank_S": 3,
+ "checks": {
+  "f_coefficients_cancel": true,
+  "lambda_nonneg": true,
+  "ldlt_exact_and_d_nonneg": true,
+  "random_rational_identity": true,
+  "sympy_general_L_identity": true
+ },
+ "sdp_numeric": {
+  "solver": "CLARABEL",
+  "all_pairs": {
+   "status": "optimal",
+   "tau": "0.09999999897",
+   "lambda_nonzero": {
+    "*,0": "0.13297",
+    "*,1": "0.333372",
+    "*,2": "0.533658",
+    "0,1": "0.226818",
+    "0,2": "0.259847",
+    "1,0": "0.239227",
+    "1,2": "0.547626",
+    "2,0": "0.114469",
+    "2,1": "0.226663"
+   },
+   "rationalized_lambda_certifies": false
+  },
+  "chain_star_pairs": {
+   "status": "optimal",
+   "tau": "0.09999999991",
+   "lambda_nonzero": {
+    "*,0": "0.25000177",
+    "*,1": "0.41668213",
+    "*,2": "0.33331611",
+    "0,1": "0.25000177",
+    "1,2": "0.66668389"
+   },
+   "rationalized_lambda_certifies": true,
+   "rationalized_equals_closed_form": true
+  },
+  "tau_exact_float": "0.1"
+ }
+}

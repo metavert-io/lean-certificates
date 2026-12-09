@@ -1,0 +1,2 @@
+{"comment": "p = (x^3-2)^2: only real zero 2^(1/3) (its conjugates are complex), so the numerical Gram kernel span{z(2^(1/3))} is irrational. LLL integer relations give the largest rational face (span of x^3-2), where Q = [[4,-2],[-2,1]] is interior.",
+ "vars": ["x"], "p": "(x^3-2)^2", "degree": 6}

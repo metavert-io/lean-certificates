@@ -1,0 +1,8 @@
+/.lake/
+/local/
+__pycache__/
+*.pyc
+/scratch/
+/work/
+/tools/sat/test/symcheck/
+/.venv/

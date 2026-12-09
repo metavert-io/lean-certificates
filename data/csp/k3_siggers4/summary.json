@@ -1,0 +1,23 @@
+{
+ "case": "k3_siggers4",
+ "start_utc": "2026-12-08T22:49:17Z",
+ "full": {
+  "vars": 243,
+  "clauses": 4356,
+  "result": "UNSAT",
+  "solve_s": 0.23
+ },
+ "core1": {
+  "clauses": 9,
+  "result": "UNSAT",
+  "solve_s": 0.19
+ },
+ "core2": {
+  "clauses": 9,
+  "result": "UNSAT",
+  "solve_s": 0.45
+ },
+ "cake_lpr": "s VERIFIED UNSAT",
+ "core_reasons": 9,
+ "end_utc": "2026-12-08T22:49:20Z"
+}

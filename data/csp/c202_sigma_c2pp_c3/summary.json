@@ -1,0 +1,23 @@
+{
+ "case": "c202_sigma_c2pp_c3",
+ "start_utc": "2026-12-08T23:19:38Z",
+ "full": {
+  "vars": 24576,
+  "clauses": 557784,
+  "result": "UNSAT",
+  "solve_s": 0.08
+ },
+ "core1": {
+  "clauses": 106,
+  "result": "UNSAT",
+  "solve_s": 0.01
+ },
+ "core2": {
+  "clauses": 84,
+  "result": "UNSAT",
+  "solve_s": 0.01
+ },
+ "cake_lpr": "s VERIFIED UNSAT",
+ "core_reasons": 84,
+ "end_utc": "2026-12-08T23:19:39Z"
+}

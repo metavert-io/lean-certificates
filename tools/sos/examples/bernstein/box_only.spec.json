@@ -1,0 +1,2 @@
+{"comment": "2 - x^2 - y^2 + x*y >= 1 on [0,1]^2 but negative far outside the box, so the box constraints are essential",
+ "mode": "bernstein", "vars": ["x","y"], "p": "2 - x^2 - y^2 + x*y"}

@@ -1,0 +1,6 @@
+{"comment": "Cross-check of the Schur certificate: with a=x^2, b=y^2, c=z^2, S becomes Robinson's form R(x,y,z) (PSD, not SOS). (x^2+y^2+z^2)*R is SOS. Zeros: (1,+-1,+-1) and (1,+-1,0),(1,0,+-1),(0,1,+-1).",
+ "vars": ["x","y","z"],
+ "p": "x^6+y^6+z^6 - (x^4*y^2+x^2*y^4+x^4*z^2+x^2*z^4+y^4*z^2+y^2*z^4) + 3*x^2*y^2*z^2",
+ "lhs_multiplier": "x^2+y^2+z^2",
+ "degree": 8, "homogeneous": true,
+ "zeros": [[1,1,1],[1,1,-1],[1,-1,1],[1,-1,-1],[1,1,0],[1,-1,0],[1,0,1],[1,0,-1],[0,1,1],[0,1,-1]]}

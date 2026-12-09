@@ -1,0 +1,33 @@
+{
+ "graph": "petersen",
+ "n": 10,
+ "edges": 15,
+ "what": "chi",
+ "utc": "2026-12-08T22:40:38Z",
+ "cnf": "PetersenChi.cnf",
+ "cnf_sha256": "ec17150ba3b9c4422a648d8ef0b18de19d2dadd42cabf6d01a85908699c94fa2",
+ "trim_lrat": "PetersenChi.trim.lrat",
+ "trim_sha256": "4ccbb67ae8b335e1e0269a1362a8f9dfedcd3ede8894aad38f1c48af882ba3fa",
+ "trim_bytes": 113,
+ "solve_s": 0.038,
+ "cake_lpr": "s VERIFIED UNSAT",
+ "check_s": 0.149,
+ "value": 3,
+ "coloring": [
+  0,
+  1,
+  0,
+  2,
+  1,
+  1,
+  2,
+  2,
+  0,
+  0
+ ],
+ "clique": [
+  0,
+  1
+ ],
+ "lrat2lean": "steps: clauses=42 steps=7 hints=15 fields=35 width=6 chunks=1"
+}

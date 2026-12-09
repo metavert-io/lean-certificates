@@ -1,0 +1,2 @@
+{"comment": "x^3 - 3x + 3 >= 1 on [-1,2] (minimum 1 at x = 1; negative for x < -2.1): general box via x = -1 + 3t",
+ "mode": "bernstein", "vars": ["x"], "p": "x^3 - 3*x + 3", "box": [[-1, 2]]}

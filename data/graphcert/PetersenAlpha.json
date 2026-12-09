@@ -1,0 +1,23 @@
+{
+ "graph": "petersen",
+ "n": 10,
+ "edges": 15,
+ "what": "alpha",
+ "utc": "2026-12-08T22:40:38Z",
+ "cnf": "PetersenAlpha.cnf",
+ "cnf_sha256": "0314901d664e02a10499af5ba9d2dc858214cf9a4a932c789397f9e29a2c25d8",
+ "trim_lrat": "PetersenAlpha.trim.lrat",
+ "trim_sha256": "c6a04d122f76b1c4540baefc2d6a682921d029d1dec797ae5bca0d861b880988",
+ "trim_bytes": 482,
+ "solve_s": 0.071,
+ "cake_lpr": "s VERIFIED UNSAT",
+ "check_s": 0.121,
+ "value": 4,
+ "set": [
+  0,
+  2,
+  8,
+  9
+ ],
+ "lrat2lean": "steps: clauses=109 steps=19 hints=91 fields=148 width=7 chunks=1"
+}

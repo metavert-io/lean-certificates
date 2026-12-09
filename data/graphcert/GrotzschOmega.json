@@ -1,0 +1,21 @@
+{
+ "graph": "grotzsch",
+ "n": 11,
+ "edges": 20,
+ "what": "omega",
+ "utc": "2026-12-08T22:41:37Z",
+ "cnf": "GrotzschOmega.cnf",
+ "cnf_sha256": "78816cb88c293bbb3e82323c16c8367d6d67d85485fc3c14cfad9edd6ac8c693",
+ "trim_lrat": "GrotzschOmega.trim.lrat",
+ "trim_sha256": "9b001b8f7881c838fb65cc7ec77f0c0a9dea81d5a2a360de85bf5e6721cd3c83",
+ "trim_bytes": 1215,
+ "solve_s": 0.051,
+ "cake_lpr": "s VERIFIED UNSAT",
+ "check_s": 0.135,
+ "value": 2,
+ "set": [
+  0,
+  1
+ ],
+ "lrat2lean": "steps: clauses=197 steps=39 hints=278 fields=415 width=8 chunks=2"
+}

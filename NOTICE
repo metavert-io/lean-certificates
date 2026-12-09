@@ -1,0 +1,24 @@
+Lean certificates
+https://github.com/metavert-io/lean-certificates
+
+Copyright (c) 2026 Metavert LLC.
+
+Everything in this repository (the Lean libraries SatCert, CertCheck, GraphCert, CspPoly and PSDCert
+with their examples, the Python tools, the scripts, the data, the CI configuration and the
+documentation) is licensed under the MIT License: see LICENSE.
+
+No third-party code or text is included.
+
+Dependencies (not included in this repository)
+----------------------------------------------
+Lake fetches Mathlib (https://github.com/leanprover-community/mathlib4, Apache License 2.0) and its
+dependencies at the commits pinned in lake-manifest.json.
+
+The tools in tools/ call, but do not include, CaDiCaL, lrat-trim, cake_lpr, PySAT, nauty, NetworkX,
+CVXPY with the Clarabel and SCS solvers, python-flint, SymPy, NumPy and SciPy, each under its own licence.
+
+Origin
+------
+The SAT checker in SatCert/KernelLrat.lean and the segmented replay in SatCert/GlueSeg.lean were first
+published by the same copyright holder, under the MIT License, in
+https://github.com/metavert-io/erdos-609-f4.

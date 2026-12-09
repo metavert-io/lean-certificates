@@ -1,0 +1,134 @@
+{
+ "problem": "gradient descent, step 1/L, f convex L-smooth; f(x_N) - f* <= L ||x0 - x*||^2 / (4N+2)",
+ "N": 1,
+ "L": "1",
+ "scaling": "general L: same lambda, tau_L = L*tau; S_L = L*S in basis (x0 - x*, g0/L, ..., gN/L)",
+ "identity": "tau*||x0-x*||^2 - (f_N - f_*) - sum lambda_ij*Q_ij = u^T S u, Q_ij = f_i - f_j - <g_j, x_i - x_j> - ||g_i - g_j||^2/(2L), g_* = 0",
+ "basis_u": [
+  "x0 - x*",
+  "g0",
+  "g1"
+ ],
+ "tau": "1/6",
+ "lambda": [
+  {
+   "i": "*",
+   "j": "0",
+   "value": "1/2"
+  },
+  {
+   "i": "*",
+   "j": "1",
+   "value": "1/2"
+  },
+  {
+   "i": "0",
+   "j": "1",
+   "value": "1/2"
+  }
+ ],
+ "lambda_formula": "pair (k-1,k): k/(2N+1-k); pair (*,k): t_0 = lam_(0,1), t_k = lam_(k,k+1) - lam_(k-1,k), t_N = 1 - lam_(N-1,N); others 0",
+ "S": [
+  [
+   "1/6",
+   "-1/4",
+   "-1/4"
+  ],
+  [
+   "-1/4",
+   "1/2",
+   "1/4"
+  ],
+  [
+   "-1/4",
+   "1/4",
+   "1/2"
+  ]
+ ],
+ "ldlt": {
+  "order": [
+   "x0 - x*",
+   "g0",
+   "g1"
+  ],
+  "Lf": [
+   [
+    "1",
+    "0",
+    "0"
+   ],
+   [
+    "-3/2",
+    "1",
+    "0"
+   ],
+   [
+    "-3/2",
+    "-1",
+    "1"
+   ]
+  ],
+  "d": [
+   "1/6",
+   "1/8",
+   "0"
+  ]
+ },
+ "sos": [
+  {
+   "d": "1/6",
+   "w": {
+    "x0 - x*": "1",
+    "g0": "-3/2",
+    "g1": "-3/2"
+   }
+  },
+  {
+   "d": "1/8",
+   "w": {
+    "g0": "1",
+    "g1": "-1"
+   }
+  },
+  {
+   "d": "0",
+   "w": {
+    "g1": "1"
+   }
+  }
+ ],
+ "rank_S": 2,
+ "checks": {
+  "f_coefficients_cancel": true,
+  "lambda_nonneg": true,
+  "ldlt_exact_and_d_nonneg": true,
+  "random_rational_identity": true,
+  "sympy_general_L_identity": true
+ },
+ "sdp_numeric": {
+  "solver": "CLARABEL",
+  "all_pairs": {
+   "status": "optimal",
+   "tau": "0.1666666664",
+   "lambda_nonzero": {
+    "*,0": "0.344343",
+    "*,1": "0.655657",
+    "0,1": "0.655686",
+    "1,0": "0.311343"
+   },
+   "rationalized_lambda_certifies": false
+  },
+  "chain_star_pairs": {
+   "status": "optimal",
+   "tau": "0.166666666",
+   "lambda_nonzero": {
+    "*,0": "0.50000514",
+    "*,1": "0.49999486",
+    "0,1": "0.50000514"
+   },
+   "rationalized_lambda_certifies": true,
+   "rationalized_equals_closed_form": true
+  },
+  "tau_exact_float": "0.1666666667"
+ }
+}

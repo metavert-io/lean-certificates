@@ -1,0 +1,4 @@
+{"comment": "Parrilo's quartic 2x^4+2x^3y-x^2y^2+5y^4 (Parrilo 2003, Math. Program. B 96; SOSTOOLS/YALMIP demo): positive definite binary form, SOS",
+ "vars": ["x","y"],
+ "p": "2*x^4 + 2*x^3*y - x^2*y^2 + 5*y^4",
+ "degree": 4, "homogeneous": true}

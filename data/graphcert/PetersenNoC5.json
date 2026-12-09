@@ -1,0 +1,17 @@
+{
+ "graph": "petersen",
+ "n": 10,
+ "edges": 15,
+ "what": "nohom",
+ "utc": "2026-12-08T22:41:37Z",
+ "cnf": "PetersenNoC5.cnf",
+ "cnf_sha256": "6c1af99d130761e0bffe3bfc80c34f107e386db4268779b9722c5037ae7c60b1",
+ "trim_lrat": "PetersenNoC5.trim.lrat",
+ "trim_sha256": "31c28cf8a995786a447d331acb100919396e5e892afc8c500f7cd6a90fb4dce3",
+ "trim_bytes": 2159,
+ "solve_s": 0.173,
+ "cake_lpr": "s VERIFIED UNSAT",
+ "check_s": 0.132,
+ "target": "cycle:5",
+ "lrat2lean": "steps: clauses=235 steps=78 hints=538 fields=821 width=9 chunks=4"
+}

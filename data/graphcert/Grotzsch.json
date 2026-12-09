@@ -1,0 +1,34 @@
+{
+ "graph": "grotzsch",
+ "n": 11,
+ "edges": 20,
+ "what": "chi",
+ "utc": "2026-12-08T22:40:37Z",
+ "cnf": "Grotzsch.cnf",
+ "cnf_sha256": "1e8fafd5f9190498d074d41e9524935c0e5fc38c63ef14a11cec25527859db64",
+ "trim_lrat": "Grotzsch.trim.lrat",
+ "trim_sha256": "3c1ded1e4cf68c154827c10fb1b1c22618a4e3d9c8f49615f6188ef00922f2df",
+ "trim_bytes": 456,
+ "solve_s": 0.068,
+ "cake_lpr": "s VERIFIED UNSAT",
+ "check_s": 0.124,
+ "value": 4,
+ "coloring": [
+  0,
+  1,
+  0,
+  3,
+  1,
+  0,
+  1,
+  0,
+  3,
+  1,
+  2
+ ],
+ "clique": [
+  0,
+  1
+ ],
+ "lrat2lean": "steps: clauses=73 steps=24 hints=90 fields=161 width=7 chunks=1"
+}

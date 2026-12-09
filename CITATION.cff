@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use these libraries or tools, please cite them as below."
+type: software
+title: "Lean certificates: solver output as Lean theorems"
+version: 1.0.0
+date-released: 2026-12-10
+# TODO(release-day): once Zenodo has minted it, add "doi: 10.5281/zenodo.NNNNNNNN".
+license: MIT
+repository-code: "https://github.com/metavert-io/lean-certificates"
+authors:
+  - family-names: Radoff
+    given-names: Jon
+    affiliation: "Metavert LLC"
+abstract: >-
+  Five Lean 4 libraries, built on Mathlib, that turn the output of external solvers into theorems checked by the
+  Lean kernel with only the standard axioms (no native_decide): SatCert, a kernel-evaluable LRAT checker with verified
+  CNF encodings (cardinality counters, a totalizer, compatible families, lex-leader symmetry breaking, reachability,
+  bounded walks and order encodings) and bridges to Finset.card bounds; CertCheck, a template for large finite
+  checks with witness tables and symmetry reduction; GraphCert, exact chromatic, clique and independence numbers,
+  homomorphism non-existence and perfect-matching certificates for explicit graphs on Mathlib's SimpleGraph; CspPoly,
+  certified existence and non-existence of polymorphisms satisfying minor conditions (Siggers, Olšák, cyclic, weak
+  near-unanimity, Hagemann-Mitschke, Sigma(A, I)); and PSDCert, exact PSD, sum-of-squares, Positivstellensatz and
+  Lovász theta certificates. Python tools mirror the Lean encoders clause for clause and run the certificate
+  pipelines (CaDiCaL, lrat-trim, cake_lpr; an SDP pipeline with exact rounding and facial reduction); they are not
+  trusted. Worked examples include the Paley graph on 17 vertices, the Petersen and Grötzsch graphs, eight
+  polymorphism certificates (seven re-derive published results), Schur's inequality and Lovász's bound for C5 ⊠ C5.
+keywords:
+  - formal verification
+  - Lean 4
+  - Mathlib
+  - SAT
+  - LRAT
+  - proof certificates
+  - CNF encodings
+  - symmetry breaking
+  - graph coloring
+  - constraint satisfaction
+  - polymorphisms
+  - minor conditions
+  - sum of squares
+  - semidefinite programming
+  - Lovász theta

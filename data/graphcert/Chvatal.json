@@ -1,0 +1,35 @@
+{
+ "graph": "chvatal",
+ "n": 12,
+ "edges": 24,
+ "what": "chi",
+ "utc": "2026-12-08T22:41:37Z",
+ "cnf": "Chvatal.cnf",
+ "cnf_sha256": "287980848f07001d09b3f491b0ca162fca47745e7f1c8e3e111713c6149950bc",
+ "trim_lrat": "Chvatal.trim.lrat",
+ "trim_sha256": "424a763813ac0c2f2f8263b72fa6a05025b6b16b19c1bb7b774d13db4d6d4701",
+ "trim_bytes": 573,
+ "solve_s": 0.064,
+ "cake_lpr": "s VERIFIED UNSAT",
+ "check_s": 0.157,
+ "value": 4,
+ "coloring": [
+  0,
+  1,
+  0,
+  3,
+  1,
+  0,
+  1,
+  0,
+  3,
+  1,
+  2,
+  2
+ ],
+ "clique": [
+  0,
+  1
+ ],
+ "lrat2lean": "steps: clauses=86 steps=29 hints=114 fields=200 width=7 chunks=1"
+}

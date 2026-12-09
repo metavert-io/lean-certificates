@@ -1,0 +1,116 @@
+import GraphCert.ColorCnf
+import GraphCert.HomCnf
+import GraphCert.IndepCnf
+
+/-!
+# Example: the Petersen graph
+
+`petersen = ofEdges 10 E`: the outer 5-cycle `0 … 4`, the spokes `i — i + 5` and the inner pentagram
+`5 + i — 5 + (i + 2) % 5`. Proved here, each from a certificate the kernel checks:
+
+* `chromaticNumber_eq`: χ = 3. A 3-colouring table, and an LRAT refutation of `colorCNF 10 2 E [0, 1]`
+  (2-colourings with the edge `0 — 1` precoloured);
+* `indepNum_eq`: α = 4. An independent set of 4 vertices, and an LRAT refutation of "5 pairwise non-adjacent
+  vertices" (`familyCNF 10 5 (indepCompat E) []`);
+* `no_hom_C5`: there is no homomorphism to the 5-cycle (an LRAT refutation of `homCNF 10 5 E C5`);
+* `kneser_chromaticNumber`, `kneser_indepNum`: the same values for the Kneser graph K(5, 2) (2-subsets of
+  `Fin 5`, adjacent when disjoint), through an isomorphism checked by `decide`.
+
+The certificates were produced by `tools/graphcert/graphcert.py certify` (CaDiCaL, lrat-trim, cake_lpr, lrat2lean.py);
+none of those tools is trusted: the kernel replays each proof against the CNF that Lean generates.
+-/
+
+namespace GraphCert.Examples.Petersen
+
+open GraphCert SatEncodings
+
+@E@
+
+/-- The Petersen graph. -/
+abbrev petersen : SimpleGraph (Fin 10) := ofEdges 10 E
+
+/-! ## Chromatic number 3 -/
+
+@COL@
+
+@CHI@
+
+theorem col3_ok : colOK 10 3 E col3 = true := by decide +kernel
+
+theorem edge01_ok : cliqueOK 10 E [0, 1] = true := by decide +kernel
+
+set_option maxHeartbeats 0 in
+theorem chi_cert : SatGlue.checkL (colorCNF 10 2 E [0, 1]) chiSteps = true := by decide +kernel
+
+/-- The Petersen graph has chromatic number 3. -/
+theorem chromaticNumber_eq : petersen.chromaticNumber = 3 :=
+  chromaticNumber_eq_of_checkL col3_ok chi_cert edge01_ok (by decide)
+
+/-! ## Independence number 4 -/
+
+@S@
+
+@ALPHA@
+
+theorem indep4_ok : indepOK 10 E indep4 = true := by decide +kernel
+
+set_option maxHeartbeats 0 in
+theorem alpha_cert : SatGlue.checkL (familyCNF 10 5 (indepCompat E) []) alphaSteps = true := by
+  decide +kernel
+
+/-- The Petersen graph has independence number 4. -/
+theorem indepNum_eq : petersen.indepNum = 4 := indepNum_eq_of_checkL indep4_ok alpha_cert
+
+/-! ## No homomorphism to the 5-cycle -/
+
+/-- The 5-cycle. -/
+def C5 : List (ℕ × ℕ) := [(0, 1), (1, 2), (2, 3), (3, 4), (4, 0)]
+
+@C5@
+
+set_option maxHeartbeats 0 in
+theorem noC5_cert : SatGlue.checkL (homCNF 10 5 E C5) noC5Steps = true := by decide +kernel
+
+/-- There is no graph homomorphism from the Petersen graph to the 5-cycle. -/
+theorem no_hom_C5 : IsEmpty (petersen →g ofEdges 5 C5) := isEmpty_hom_of_checkL noC5_cert
+
+/-! ## The Kneser graph K(5, 2) -/
+
+/-- The 2-element subsets of `Fin 5`. -/
+abbrev Pair : Type := {s : Finset (Fin 5) // s.card = 2}
+
+/-- The Kneser graph K(5, 2): two 2-subsets are adjacent when they are disjoint. -/
+def kneser52 : SimpleGraph Pair where
+  Adj s t := Disjoint s.1 t.1
+  symm := ⟨fun _ _ h => h.symm⟩
+  loopless := ⟨fun s h => by
+    have hc := s.2
+    rw [disjoint_self.mp h] at hc
+    simp at hc⟩
+
+instance : DecidableRel kneser52.Adj := fun s t => inferInstanceAs (Decidable (Disjoint s.1 t.1))
+
+/-- The labels of the vertices of `petersen`: outer `i ↦ {2i, 2i+1}`, inner `5 + i ↦ {2i+2, 2i+4}` (mod 5). -/
+def label : Fin 10 → Finset (Fin 5) :=
+  ![{0, 1}, {2, 3}, {4, 0}, {1, 2}, {3, 4}, {2, 4}, {4, 1}, {1, 3}, {3, 0}, {0, 2}]
+
+theorem label_card : ∀ i, (label i).card = 2 := by decide
+
+/-- The labelling as a map to the vertices of K(5, 2). -/
+def toPair (i : Fin 10) : Pair := ⟨label i, label_card i⟩
+
+theorem toPair_bijective : Function.Bijective toPair := by decide
+
+theorem toPair_adj : ∀ a b, kneser52.Adj (toPair a) (toPair b) ↔ petersen.Adj a b := by decide
+
+/-- `petersen` is isomorphic to K(5, 2). -/
+noncomputable def kneserIso : petersen ≃g kneser52 := isoOfBijective toPair toPair_bijective toPair_adj
+
+/-- The Kneser graph K(5, 2) has chromatic number 3. -/
+theorem kneser_chromaticNumber : kneser52.chromaticNumber = 3 :=
+  (SimpleGraph.chromaticNumber_congr kneserIso).symm.trans chromaticNumber_eq
+
+/-- The Kneser graph K(5, 2) has independence number 4. -/
+theorem kneser_indepNum : kneser52.indepNum = 4 := (indepNum_congr kneserIso).symm.trans indepNum_eq
+
+end GraphCert.Examples.Petersen

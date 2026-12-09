@@ -1,0 +1,23 @@
+{
+ "case": "c202_hm4",
+ "start_utc": "2026-12-08T23:03:50Z",
+ "full": {
+  "vars": 1024,
+  "clauses": 14716,
+  "result": "UNSAT",
+  "solve_s": 0.01
+ },
+ "core1": {
+  "clauses": 70,
+  "result": "UNSAT",
+  "solve_s": 0.01
+ },
+ "core2": {
+  "clauses": 70,
+  "result": "UNSAT",
+  "solve_s": 0.01
+ },
+ "cake_lpr": "s VERIFIED UNSAT",
+ "core_reasons": 70,
+ "end_utc": "2026-12-08T23:03:51Z"
+}

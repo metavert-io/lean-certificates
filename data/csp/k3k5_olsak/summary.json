@@ -1,0 +1,23 @@
+{
+ "case": "k3k5_olsak",
+ "start_utc": "2026-12-08T22:50:53Z",
+ "full": {
+  "vars": 3645,
+  "clauses": 241419,
+  "result": "UNSAT",
+  "solve_s": 0.35
+ },
+ "core1": {
+  "clauses": 237,
+  "result": "UNSAT",
+  "solve_s": 0.05
+ },
+ "core2": {
+  "clauses": 201,
+  "result": "UNSAT",
+  "solve_s": 0.07
+ },
+ "cake_lpr": "s VERIFIED UNSAT",
+ "core_reasons": 201,
+ "end_utc": "2026-12-08T22:50:56Z"
+}
