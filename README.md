@@ -345,7 +345,7 @@ Please cite the repository; [`CITATION.cff`](CITATION.cff) has the details (GitH
 reads it), and the Zenodo DOI for all versions is [10.5281/zenodo.25060015](https://doi.org/10.5281/zenodo.25060015).
 
 > Jon Radoff. *Lean certificates: solver output as Lean theorems* (version 1.0.0), 2026.
-> https://github.com/metavert-io/lean-certificates
+> https://doi.org/10.5281/zenodo.25060015, https://github.com/metavert-io/lean-certificates
 
 ```bibtex
 @software{radoff_lean_certificates_2026,
