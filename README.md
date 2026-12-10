@@ -6,8 +6,7 @@ positive-semidefinite certificates rounded from SDP solutions. Every theorem dep
 (`propext`, `Classical.choice`, `Quot.sound`). Nothing is evaluated natively: there is no `native_decide`, no
 `bv_decide` and no `Lean.ofReduceBool`, so the trusted base is Lean's kernel and Mathlib's definitions.
 
-<!-- TODO(release-day): add the Zenodo DOI badge once the DOI exists:
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.NNNNNNNN.svg)](https://doi.org/10.5281/zenodo.NNNNNNNN) -->
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25060015.svg)](https://doi.org/10.5281/zenodo.25060015)
 [![build](https://github.com/metavert-io/lean-certificates/actions/workflows/build.yml/badge.svg)](https://github.com/metavert-io/lean-certificates/actions/workflows/build.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
@@ -343,20 +342,18 @@ but their bugs can still waste your time.
 ## How to cite
 
 Please cite the repository; [`CITATION.cff`](CITATION.cff) has the details (GitHub's "Cite this repository" button
-reads it), and a Zenodo DOI will be added with the first release.
+reads it), and the Zenodo DOI for all versions is [10.5281/zenodo.25060015](https://doi.org/10.5281/zenodo.25060015).
 
 > Jon Radoff. *Lean certificates: solver output as Lean theorems* (version 1.0.0), 2026.
 > https://github.com/metavert-io/lean-certificates
 
-<!-- TODO(release-day): once Zenodo has minted the DOI, add it to the entry below (doi = {10.5281/zenodo.NNNNNNNN},
-with Zenodo as the repository), replace "a Zenodo DOI will be added with the first release" above with the DOI, and
-check the year against the release date. -->
 ```bibtex
 @software{radoff_lean_certificates_2026,
   author    = {Radoff, Jon},
   title     = {Lean certificates: solver output as Lean theorems},
   year      = {2026},
   version   = {1.0.0},
+  doi       = {10.5281/zenodo.25060015},
   url       = {https://github.com/metavert-io/lean-certificates}
 }
 ```

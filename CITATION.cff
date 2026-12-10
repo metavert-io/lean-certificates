@@ -4,7 +4,7 @@ type: software
 title: "Lean certificates: solver output as Lean theorems"
 version: 1.0.0
 date-released: 2026-12-10
-# TODO(release-day): once Zenodo has minted it, add "doi: 10.5281/zenodo.NNNNNNNN".
+doi: 10.5281/zenodo.25060015
 license: MIT
 repository-code: "https://github.com/metavert-io/lean-certificates"
 authors:
